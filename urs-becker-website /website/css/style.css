@@ -1,0 +1,216 @@
+/* Urs Becker – Kunst, Kunsthandwerk und Yoga
+   1 Grundlagen · 2 Kopf · 3 Einstieg · 4 Bausteine · 5 Galerie · 6 Landart
+   7 Yoga · 8 Über mich, Kontakt, Fuss · 9 Fotofenster · 10 Kleine Bildschirme */
+
+/* 1 Grundlagen */
+:root {
+  color-scheme: dark;
+  --grund: #080808;
+  --titel: #fff;
+  --text: #bdbab4;
+  --linie: #ffffff2b;
+  --rot: #8f1418;
+  --rand: clamp(16px, 4vw, 40px);
+  --aussen: calc(var(--rand) + max(0px, (100vw - 1240px) / 2)); /* Abstand bis zum Bildschirmrand */
+  --luft: clamp(76px, 10vw, 144px);                             /* Abstand zwischen Bereichen */
+  --gross: clamp(20px, 1.7vw, 23px);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 68px; background: var(--grund); }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  font: 19px/1.55 "Alegreya Sans", Candara, Optima, sans-serif;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { color: var(--titel); font-weight: 500; }
+h1, h2 { font-size: clamp(40px, 6.4vw, 92px); line-height: .98; letter-spacing: -.02em; }
+h3 { font-size: clamp(26px, 2.4vw, 32px); line-height: 1.15; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #3b9fd6; outline-offset: 3px; }
+main > section[id] { padding-top: var(--luft); }
+
+.inhalt { max-width: 1240px; margin: auto; padding-inline: var(--rand); }
+.sprung { position: absolute; left: -999px; z-index: 10; padding: 12px 20px; background: #fff; color: #1c1a18; }
+.sprung:focus { left: 12px; top: 12px; }
+
+/* 2 Kopf */
+.kopf { position: sticky; top: 0; z-index: 5; background: #fff; color: #1c1a18; box-shadow: 0 1px #0000001a; }
+.kopf .inhalt { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+.kopf .logo { padding-block: 8px; }
+.kopf img { width: clamp(130px, 17vw, 196px); }
+.kopf nav { display: flex; gap: clamp(12px, 2.4vw, 30px); }
+.kopf nav a { padding: 12px 0; border-bottom: 2px solid transparent; font-size: 18px; font-weight: 500; text-decoration: none; }
+.kopf nav a:hover, .kopf nav a[aria-current] { border-color: var(--rot); }
+
+/* 3 Einstieg */
+.einstieg { height: min(76vh, 800px); min-height: 480px; overflow: hidden; }
+.einstieg .inhalt { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); height: 100%; }
+.einstieg .foto { width: calc(100% + var(--aussen)); }
+.einstieg img { width: 100%; mix-blend-mode: lighten; }
+
+.wege { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--rand); }
+.wege a { padding: 22px 0 26px; border-top: 1px solid var(--linie); text-decoration: none; transition: border-color .3s; }
+.wege a:hover { border-color: var(--titel); }
+.wege b { display: block; color: var(--titel); font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; line-height: 1.2; }
+
+/* 4 Bausteine */
+.foto { display: block; padding: 0; border: 0; background: none; }
+
+/* Foto läuft an den Rändern in den Hintergrund aus. --f = Breite des Übergangs */
+.weich {
+  --quer: linear-gradient(90deg, transparent, #000 var(--f, 10%), #000 calc(100% - var(--f, 10%)), transparent);
+  --hoch: linear-gradient(transparent, #000 var(--f, 10%), #000 calc(100% - var(--f, 10%)), transparent);
+  -webkit-mask: var(--quer), var(--hoch);
+  -webkit-mask-composite: source-in;
+  mask: var(--quer), var(--hoch);
+  mask-composite: intersect;
+}
+
+/* Text neben grossem Bild */
+.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
+.duo p { max-width: 27em; margin-top: clamp(18px, 2vw, 28px); font-size: var(--gross); line-height: 1.45; }
+.duo .klein { font-size: 17px; }
+.duo .foto { width: calc(100% + var(--aussen)); }
+.duo .foto img { width: 100%; }
+.duo.bild-links { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.duo.bild-links .foto { margin-left: calc(-1 * var(--aussen)); }
+.duo.bild-links .foto img { width: auto; max-height: min(82vh, 960px); margin-inline: auto; }
+.duo.titel-breit { grid-template-columns: max-content minmax(0, 1fr); }
+.duo.titel-breit p { width: 0; min-width: 100%; }
+.objekt { width: auto; max-height: min(78vh, 700px); margin-inline: auto; }
+.weiter { display: inline-block; padding-block: 8px; }
+
+/* Zwei Spalten mit feiner Linie */
+.spalten { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px clamp(28px, 4vw, 56px); margin-top: clamp(40px, 5vw, 72px); }
+.spalten article { padding-top: 20px; border-top: 1px solid var(--linie); }
+.spalten p { margin-top: 12px; }
+.spalten .fakt { color: var(--titel); font-weight: 500; }
+
+figcaption { padding-top: 12px; font-size: 17px; line-height: 1.35; }
+
+/* 5 Galerie: --r ist das Seitenverhältnis, so sind alle Fotos einer Reihe gleich hoch */
+.galerie { --abstand: clamp(8px, 1.4vw, 20px); display: grid; gap: var(--abstand); margin-top: clamp(40px, 5vw, 72px); }
+.reihe, .paar { display: flex; gap: var(--abstand); }
+.paar { flex: var(--r) 1 var(--abstand); }
+.galerie .foto { flex: var(--r) 1 0; aspect-ratio: var(--r); overflow: hidden; }
+.ensemble { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--abstand); }
+.galerie .hoch { grid-row: 1 / 3; aspect-ratio: auto; position: relative; }
+.galerie img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.92); transition: filter .5s; }
+.galerie .foto:hover img { filter: none; }
+.galerie .hoch img { position: absolute; inset: 0; object-fit: contain; } /* so hoch wie die zwei Reihen daneben */
+
+/* 6 Landart: seitlich scrollbar. Alle Fotos gleich hoch, sehr breite werden seitlich beschnitten */
+.streifen {
+  display: flex;
+  gap: clamp(12px, 2.6vw, 36px);
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: 0 var(--aussen) 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--aussen);
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff55 transparent;
+}
+.streifen figure { --h: min(clamp(300px, 62vh, 600px), 63vw); flex: none; scroll-snap-align: start; }
+.streifen .foto { width: min(calc(var(--h) * var(--r)), 84vw); height: var(--h); }
+.streifen img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 7 Yoga: eigene Welt, weiss statt schwarz */
+main > section.yoga[id] {
+  --titel: #1c1a18;
+  --text: #55504a;
+  --linie: #00000026;
+  margin-top: var(--luft);
+  padding-block: clamp(16px, 3vw, 44px) var(--luft);
+  background: #fff;
+  color: var(--text);
+}
+.panorama {
+  --hoch: linear-gradient(transparent, #000 22%, #000 88%, transparent);
+  width: 100%;
+  min-height: 340px;
+  max-height: 820px;
+  object-fit: cover;
+  object-position: 56% 60%;
+  -webkit-mask: var(--hoch);
+  mask: var(--hoch);
+}
+.auftakt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: 20px clamp(24px, 5vw, 80px); margin-top: clamp(12px, 2vw, 32px); }
+.auftakt p { max-width: 27em; font-size: var(--gross); line-height: 1.45; }
+.klasse { margin-top: clamp(48px, 6vw, 88px); }
+.klasse img { width: 100%; filter: grayscale(1); }
+
+/* 8 Über mich, Kontakt, Fuss */
+.person { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
+.person img { width: 100%; }
+.person p { max-width: 30em; margin-top: clamp(18px, 2vw, 28px); font-size: var(--gross); line-height: 1.45; }
+.person p + p { margin-top: 16px; }
+
+.kontakt .inhalt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 80px); }
+.kontakt .inhalt::before { content: ""; grid-column: 1 / -1; margin-bottom: clamp(28px, 5vw, 72px); border-top: 1px solid var(--linie); }
+.kontakt p { max-width: 27em; margin-bottom: 28px; font-size: var(--gross); line-height: 1.45; }
+.kontakt .mail { margin: 0; color: var(--titel); font-size: clamp(28px, 3.6vw, 50px); line-height: 1.35; }
+.mail a { display: inline-block; min-height: 44px; padding-block: 2px; border-bottom: 1px solid var(--linie); text-decoration: none; transition: border-color .3s; }
+.mail a:hover { border-color: var(--titel); }
+
+.fuss { padding-block: var(--luft) 36px; font-size: 16px; }
+.fuss img { width: min(85%, 460px); margin-bottom: 40px; filter: brightness(0) invert(1); }
+
+/* 9 Fotofenster */
+.fenster { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--grund); color: var(--text); }
+.fenster[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; }
+.fenster button { min-width: 48px; min-height: 48px; padding: 4px 18px; border: 1px solid #ffffff55; background: none; color: #fff; }
+.fenster button:hover { background: #fff; color: var(--grund); }
+.leiste { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(12px, 3vw, 32px); }
+.leiste strong { color: #fff; font-size: 24px; font-weight: 500; }
+.legende { display: flex; align-items: center; min-height: 3em; line-height: 1.3; }
+.pfeile { display: flex; flex: none; gap: 8px; }
+.buehne { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.buehne::-webkit-scrollbar { display: none; }
+.buehne div { display: grid; flex: 0 0 100%; place-items: center; height: 100%; min-height: 0; padding: 0 clamp(8px, 3vw, 32px); scroll-snap-align: center; }
+.buehne img { max-height: calc(100dvh - 160px); object-fit: contain; }
+
+/* 10 Kleine Bildschirme */
+@media (max-width: 860px) {
+  .spalten, .auftakt { grid-template-columns: minmax(0, 1fr); }
+  .klasse { margin-inline: calc(-1 * var(--aussen)); }
+  .klasse figcaption { padding-left: var(--aussen); }
+}
+@media (max-width: 800px) {
+  .person, .kontakt .inhalt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .duo, .duo.bild-links, .duo.titel-breit { grid-template-columns: minmax(0, 1fr); }
+  .duo .foto { width: calc(100% + 2 * var(--aussen)); margin-inline: calc(-1 * var(--aussen)); }
+  .duo.bild-links > div { order: -1; }
+  .reihe { flex-direction: column; }
+  .ensemble { grid-template-columns: minmax(0, 1fr); }
+  .galerie .hoch { grid-row: auto; height: min(150vw, 80vh); }
+  .reihe > .paar, .reihe > .foto { flex: none; width: 100%; }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 86px; }
+  .kopf .inhalt { flex-wrap: wrap; gap: 0 16px; padding-block: 10px 0; }
+  .kopf .logo { padding-block: 0; }
+  .kopf nav { width: 100%; justify-content: space-between; gap: 6px; }
+  .kopf nav a { padding: 10px 0; font-size: min(16px, 4.2vw); white-space: nowrap; }
+  .einstieg { height: auto; min-height: 0; }
+  .einstieg .inhalt { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 32px 24px; }
+  .einstieg h1 { font-size: clamp(38px, 13.5vw, 72px); }
+  .einstieg .foto { width: calc(100% + 2 * var(--aussen)); margin-inline: calc(-1 * var(--aussen)); }
+  .wege { grid-template-columns: 1fr; gap: 0; }
+  .wege a { padding: 16px 0 18px; font-size: 17px; line-height: 1.35; }
+}
+@media (max-width: 560px) {
+  .panorama { height: 62vw; min-height: 0; object-position: 82% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
